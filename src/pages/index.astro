@@ -4,7 +4,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ToolTip from '../components/Tooltip.astro'
-import { SITE_TITLE, SITE_DESCRIPTION, stack, projects } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, stack, projects, experiments, toolkit } from '../consts';
+const fmt = (v: number, unit: '%' | '$') => unit === '%' ? `${v.toFixed(2)}%` : `$${v.toFixed(2)}`;
 import nevoBitLogo from '../icons/nevobit.svg'
 import avatar from '../images/avatar.webp'
 ---
@@ -25,14 +26,14 @@ import avatar from '../images/avatar.webp'
 				align-items: center;
 			}
 			.portfolio b {
-				color: #FAA628;
+				color: var(--brand-light);
 			}
 			.portfolio h2 {
 				color: var(--secondary);
 			}
 			.home {
 				position: relative;
-				height: 25em;
+				min-height: 30em;
 				display: flex;
 				flex-direction: column;
 				justify-content: center;
@@ -48,14 +49,7 @@ import avatar from '../images/avatar.webp'
 			}
 			.title h2 {
 				font-size: 2.5rem;
-				color: var(--secondary);
-				background: linear-gradient(270deg, #f76927 0%, #fdfa29 100%);
-				background-size: 150%;
-				-webkit-background-clip: text;
-				-webkit-text-fill-color: transparent; 
-				-moz-background-clip: text;
-				-moz-text-fill-color: transparent;
-				animation: horizontal 4s linear infinite;
+				color: var(--brand);
 			}
 			.title p {
 				padding-inline: 2.5em;
@@ -86,9 +80,9 @@ import avatar from '../images/avatar.webp'
 			}
 			.about__description p {
 				padding: 2em;
-				border: 1px solid rgba(255,255,255, 0.2);
+				border: 1px solid var(--line);
 				border-radius: 1em;
-				background: rgba(255, 255, 255, 0.05);
+				background: var(--surface);
 				font-size: 1.1rem;
 			}
 			.stacks, .experiences, .projects {
@@ -104,45 +98,209 @@ import avatar from '../images/avatar.webp'
 				flex-direction: column;
 				gap: 1.5em;
 			}
-			.highlights {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(7.5em, 1fr));
-				gap: 1em;
-				padding: 0;
-				list-style: none;
-			}
-			.highlights li {
-				padding: 1.2em 1em;
-				display: flex;
-				flex-direction: column;
-				gap: 0.3em;
-				border: 1px solid rgba(255,255,255, 0.2);
-				border-radius: 1em;
-				background: rgba(255, 255, 255, 0.05);
-			}
-			.highlights strong {
-				font-size: 2.2rem;
-				line-height: 1;
-				background: linear-gradient(270deg, #f76927 0%, #fdfa29 100%);
-				-webkit-background-clip: text;
-				background-clip: text;
-				-webkit-text-fill-color: transparent;
-			}
-			.highlights span {
-				font-size: 0.95rem;
-				text-wrap: balance;
-			}
 			.experience .experience__company {
 				font-size: 1.4rem;
 			}
 			.experience__position {
 				margin-top: 1.4em;
 				padding-left: 1em;
-				border-left: 2px solid rgba(255,255,255, 0.2);
+				border-left: 2px solid var(--line);
 			}
 			.experience__position .experience__role {
 				font-size: 1.15rem;
 				color: var(--secondary);
+			}
+			.hero-tags, .tool-tags {
+				margin-top: 1.4em;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.6em;
+				list-style: none;
+			}
+			.hero-tags li, .stacks .tool-tags li {
+				padding: 0.3em 1em;
+				border: 1px solid var(--brand-soft);
+				border-radius: 5em;
+				background: var(--brand-faint);
+				color: var(--secondary);
+				font-size: 0.95rem;
+			}
+			.hero-actions {
+				margin-top: 1.6em;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 1em;
+			}
+			.btn {
+				padding: 0.7em 1.6em;
+				border: 1px solid var(--line-strong);
+				border-radius: 0.8em;
+				color: var(--secondary);
+				font-weight: 600;
+				text-decoration: none;
+				background: var(--surface);
+				transition: border-color 0.2s, transform 0.2s;
+			}
+			.btn:hover {
+				border-color: var(--brand);
+				transform: translateY(-2px);
+			}
+			.btn--primary {
+				border: none;
+				color: #06120e;
+				background: var(--brand);
+			}
+			.experiments {
+				width: 100%;
+				margin-bottom: 5em;
+				text-align: center;
+				scroll-margin-top: 5em;
+			}
+			.experiments__lead {
+				margin-bottom: 2em;
+				font-size: 1.1rem;
+			}
+			.experiments__grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(min(100%, 20em), 1fr));
+				gap: 1.5em;
+			}
+			.experiment {
+				padding: 1.5em;
+				display: flex;
+				flex-direction: column;
+				gap: 1em;
+				border: 1px solid var(--line);
+				border-radius: 1em;
+				background: var(--surface);
+				text-align: start;
+				transition: border-color 0.2s;
+			}
+			.experiment:hover {
+				border-color: var(--brand-soft);
+			}
+			.experiment__head {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			.experiment__area {
+				font-size: 0.8rem;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--secondary-variation);
+			}
+			.experiment__badge {
+				padding: 0.15em 0.8em;
+				border: 1px solid var(--brand-soft);
+				border-radius: 5em;
+				background: var(--brand-faint);
+				color: var(--success);
+				font-size: 0.75rem;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+			}
+			.experiment__name {
+				font-size: 1.3rem;
+				color: var(--secondary);
+			}
+			.experiment__bars {
+				display: flex;
+				flex-direction: column;
+				gap: 0.6em;
+			}
+			.bar-row {
+				display: grid;
+				grid-template-columns: 4.2em 1fr 4.5em;
+				align-items: center;
+				gap: 0.8em;
+				font-size: 0.9rem;
+			}
+			.bar-row__value {
+				text-align: end;
+				font-variant-numeric: tabular-nums;
+				color: var(--secondary);
+			}
+			.bar {
+				height: 0.7em;
+				border-radius: 1em;
+				background: rgba(255, 255, 255, 0.06);
+				overflow: hidden;
+			}
+			.bar__fill {
+				display: block;
+				height: 100%;
+				border-radius: 1em;
+			}
+			.bar__fill--control {
+				background: rgba(233, 229, 221, 0.22);
+			}
+			.bar__fill--variant {
+				background: var(--brand);
+			}
+			.experiment__foot {
+				margin-top: auto;
+				padding-top: 0.8em;
+				display: flex;
+				align-items: baseline;
+				gap: 0.7em;
+				border-top: 1px solid var(--line);
+			}
+			.experiment__lift {
+				font-size: 1.9rem;
+				line-height: 1;
+				color: var(--brand-light);
+			}
+			.experiment__metric {
+				font-size: 0.95rem;
+			}
+			.timeline {
+				position: relative;
+				padding-left: 2.2em;
+				margin-left: -2.2em;
+				display: flex;
+				flex-direction: column;
+				gap: 1.5em;
+			}
+			.timeline::before {
+				content: '';
+				position: absolute;
+				top: 0.5em;
+				bottom: 0.5em;
+				left: 0.5em;
+				width: 2px;
+				background: linear-gradient(180deg, var(--brand) 0%, rgba(95, 180, 156, 0.25) 60%, transparent 100%);
+			}
+			.timeline > .experience {
+				width: 100%;
+			}
+			.timeline > .experience::after {
+				content: '';
+				position: absolute;
+				top: 2.2em;
+				left: calc(-1.7em - 7px);
+				width: 12px;
+				height: 12px;
+				border-radius: 50%;
+				background: var(--brand);
+				box-shadow: 0 0 10px 2px rgba(95, 180, 156, 0.35);
+			}
+			.toolkit__group {
+				margin-top: 1.4em;
+				font-size: 1.1rem;
+				font-weight: 500;
+				color: var(--secondary-variation);
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+			}
+			.stacks .tool-tags {
+				margin-top: 0.8em;
+				padding: 0;
+				gap: 0.6em;
 			}
 			.experiences_title {
 				display: flex;
@@ -154,10 +312,10 @@ import avatar from '../images/avatar.webp'
 				width: fit-content;
 				padding: 0.2em 1.3em;
 				margin-inline: auto;
-				border: 1px solid #4fc45f99;
+				border: 1px solid var(--brand-soft);
 				border-radius: 5em;
-				color: #4fc45f;
-				background-color: #0d3d1555;
+				color: var(--success);
+				background-color: var(--brand-faint);
 				pointer-events: none;
 			}
 			.experience {
@@ -167,16 +325,16 @@ import avatar from '../images/avatar.webp'
 				border-radius: 1em;
 				margin: 0 auto;
 				display: block;
-				background: rgba(255, 255, 255, 0.05);
+				background: var(--surface);
 				text-align: start;
-				border: 1px solid rgba(255,255,255, 0.2);
+				border: 1px solid var(--line);
 			}
 			.experience a {
 				text-decoration: none;
 				color: var(--secondary);
 			}
 			.experience:hover {
-				border-color: #f76927aa;
+				border-color: var(--brand-soft);
 			}
 			.project:hover::before,
 			.experience:hover::before {
@@ -187,9 +345,9 @@ import avatar from '../images/avatar.webp'
 				width: 4px;
 				height: 4px;
 				border-radius: 50%;
-				background: #fc7e44;
+				background: var(--brand-light);
 				
-				box-shadow: 0px 0px 10px 3px #f76927aa, 0px 0px 25px 6px #f7692788, 0px 0px 40px 10px #f7692733;
+				box-shadow: 0px 0px 10px 3px var(--brand-soft), 0px 0px 25px 6px rgba(95, 180, 156, 0.35), 0px 0px 40px 10px rgba(95, 180, 156, 0.12);
 			}
 			.project:hover::before {
 				animation: bord 5s linear infinite;
@@ -211,7 +369,7 @@ import avatar from '../images/avatar.webp'
 				transition: 0s;
 			}
 			.experience:hover .experience__title h3 {
-				color: #f76927;
+				color: var(--brand);
 			}
 			.experience__title h3 svg {
 				margin-left: 10px;
@@ -301,7 +459,7 @@ import avatar from '../images/avatar.webp'
 				height: 20em;
 				border-radius: 30%;
 				display: block;
-				background: radial-gradient(#460631aa 20%, #d886c455 100%);
+				background: radial-gradient(rgba(95, 180, 156, 0.16) 0%, transparent 70%);
 				transform: translate(-50%, 0%);
 				will-change: transform;
 				filter: blur(100px);
@@ -316,7 +474,7 @@ import avatar from '../images/avatar.webp'
 				height: 20em;
 				border-radius: 30%;
 				display: block;
-				background: radial-gradient(#198ba4aa 20%, #198ba455 100%);
+				background: radial-gradient(rgba(60, 120, 105, 0.12) 0%, transparent 70%);
 				transform: translate(-50%, 0%);
 				will-change: transform;
 				filter: blur(100px);
@@ -342,18 +500,18 @@ import avatar from '../images/avatar.webp'
 				/* max-width: 360px; */
 				height: fit-content;
 				padding: 1em 2em;
-				border: 1px solid rgba(255,255,255, 0.2);
+				border: 1px solid var(--line);
 				border-radius: 1em;
-				background: rgba(255,255,255, 0.05);
+				background: var(--surface);
 			}
 			.project a {
 				text-decoration: none;
 			}
 			.project a p:not(p) {
-				color: #4fc45f;
+				color: var(--success);
 			}
 			.project:hover {
-				border-color: #f76927aa;
+				border-color: var(--brand-soft);
 			}
 			.project__title {
 				margin-bottom: 12px;
@@ -361,7 +519,7 @@ import avatar from '../images/avatar.webp'
 				align-items: center;
 				justify-content: center;
 				gap: 14px;
-				color: #FAA628;
+				color: var(--brand-light);
 				font-size: 1.6rem;
 				font-weight: 600;
 			}
@@ -375,15 +533,19 @@ import avatar from '../images/avatar.webp'
 				height: auto;
 			}
 			@media (max-width: 574px) {
-				.highlights {
-					grid-template-columns: repeat(2, 1fr);
-					gap: 0.6em;
+				.timeline {
+					padding-left: 0;
+					margin-left: 0;
 				}
-				.highlights li {
-					padding: 1em 0.5em;
+				.timeline::before, .timeline > .experience::after {
+					display: none;
 				}
-				.highlights strong {
-					font-size: 1.8rem;
+				.experiment {
+					padding: 1.2em;
+				}
+				.bar-row {
+					grid-template-columns: 3.8em 1fr 4em;
+					gap: 0.5em;
 				}
 				.title h1 {
 					font-size: 2.2rem;
@@ -449,6 +611,16 @@ import avatar from '../images/avatar.webp'
 					<p class="caption">
 						I write code that makes e-commerce brands more money: A/B tests, CRO and the tracking behind them for Shopify and DTC brands.
 					</p>
+					<ul class="hero-tags">
+						<li>A/B Testing</li>
+						<li>CRO</li>
+						<li>Shopify</li>
+						<li>Next.js</li>
+					</ul>
+					<div class="hero-actions">
+						<a class="btn btn--primary" href="#experiments">See my experiments</a>
+						<a class="btn" target="_blank" href="https://www.linkedin.com/in/carlos-s-aldazosa/">LinkedIn</a>
+					</div>
 				</article>
 			</section>
 
@@ -500,20 +672,46 @@ import avatar from '../images/avatar.webp'
 				</div>
 			</section>
 
+			<section class='experiments' id='experiments'>
+				<h2 class='subtitle'>Experiments that shipped</h2>
+				<p class='experiments__lead'><b>30+</b> A/B tests run · <b>4</b> big winners, all shipped to 100% of traffic</p>
+				<div class='experiments__grid'>
+					{experiments.map(exp => (
+						<article class='experiment'>
+							<div class='experiment__head'>
+								<span class='experiment__area'>{exp.area}</span>
+								<span class='experiment__badge'>Winner</span>
+							</div>
+							<h3 class='experiment__name'>{exp.name}</h3>
+							<div class='experiment__bars'>
+								<div class='bar-row'>
+									<span class='bar-row__label'>Control</span>
+									<span class='bar'><span class='bar__fill bar__fill--control' style={{ width: `${(exp.control / exp.variant) * 100}%` }} /></span>
+									<span class='bar-row__value'>{fmt(exp.control, exp.unit)}</span>
+								</div>
+								<div class='bar-row'>
+									<span class='bar-row__label'>Variant</span>
+									<span class='bar'><span class='bar__fill bar__fill--variant' style={{ width: '100%' }} /></span>
+									<span class='bar-row__value'>{fmt(exp.variant, exp.unit)}</span>
+								</div>
+							</div>
+							<div class='experiment__foot'>
+								<strong class='experiment__lift'>{exp.lift}</strong>
+								<span class='experiment__metric'>{exp.metric}</span>
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+
 			<section class='experiences'>
 				<div class="experiences_title">
 					<h2 class='exp_subtitle'>Experience</h2>
 					<p class="open-to-work">Open to work</p>
 				</div>
 
-				<ul class='highlights'>
-					<li><strong>2.9x</strong><span>subscription take rate at checkout</span></li>
-					<li><strong>+20%</strong><span>average order value</span></li>
-					<li><strong>+15%</strong><span>conversion rate</span></li>
-					<li><strong>30+</strong><span>A/B tests shipped</span></li>
-				</ul>
-
-				<article class='experience'>
+				<div class='timeline'>
+					<article class='experience'>
 					<div class='experience__title'>
 						<h3 class='experience__company'>Black Forest Supplements</h3>
 						<span>-</span>
@@ -562,6 +760,7 @@ import avatar from '../images/avatar.webp'
 						<li><p>Reviewed new engineers' code and <b>helped</b> them through onboarding.</p></li>
 					</ul>
 				</article>
+				</div>
 			</section>
 
 			<section class='projects'>
@@ -616,7 +815,12 @@ import avatar from '../images/avatar.webp'
 			</section>
 
 			<section class='stacks'>
-				<h2 class='subtitle'>Stack</h2>
+				<h2 class='subtitle'>Toolkit</h2>
+				<h3 class='toolkit__group'>Experimentation &amp; Analytics</h3>
+				<ul class='tool-tags'>
+					{toolkit.map(tool => <li>{tool}</li>)}
+				</ul>
+				<h3 class='toolkit__group'>Engineering</h3>
 				<ul>
 					{ stack.map(stack => (
 						<li class='stack' style={{ '--background-dif': stack.color }} tool-tip>

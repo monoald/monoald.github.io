@@ -21,7 +21,7 @@ const scripts = (await getCollection('scripts')).sort(
 				padding: 4em 0;
 			}
 			h2 {
-				color: #FAA628;
+				color: var(--brand-light);
 				font-size: 2.4rem;
 			}
 			.scripts {
@@ -34,9 +34,9 @@ const scripts = (await getCollection('scripts')).sort(
 			.script {
 				position: relative;
 				padding: 1em 1.5em;
-				border: 1px solid rgba(255,255,255, 0.2);
+				border: 1px solid var(--line);
 				border-radius: 1em;
-				background: rgba(255, 255, 255, 0.05);
+				background: var(--surface);
 				color: var(--secondary);
 				font-size: 1.1rem;
 				cursor: pointer;

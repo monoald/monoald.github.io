@@ -1,7 +1,15 @@
 html {
-  --primary: #090c1a;
-  --secondary: #c2c6da;
-  --secondary-variation: rgba(194, 198, 218, 0.4);
+  --primary: #0a0a0c;
+  --secondary: #e9e5dd;
+  --secondary-variation: rgba(233, 229, 221, 0.45);
+  --brand: #5fb49c;
+  --brand-light: #8fd1bd;
+  --brand-soft: rgba(95, 180, 156, 0.4);
+  --brand-faint: rgba(95, 180, 156, 0.07);
+  --surface: rgba(255, 255, 255, 0.025);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --success: #8fd1bd;
   --accent: #2337ff;
   --accent-dark: #000d8a;
   --black: 15, 18, 25;
@@ -185,7 +193,7 @@ pre::after {
 }
 .prose strong,
 .prose a {
-  color: #faa628;
+  color: var(--brand-light);
 }
 .prose picture {
   display: flex;
@@ -199,7 +207,7 @@ pre::after {
 blockquote {
   padding: 1em 0 1em 1em;
   margin: 0px;
-  border-left: 4px solid #f76927;
+  border-left: 2px solid var(--brand);
   margin-bottom: 1.5em;
   background: rgba(255, 255, 255, 0.05);
 }

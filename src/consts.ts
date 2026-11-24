@@ -106,29 +106,57 @@ export const projects = [
   {
     name: "Berlin",
     description:
-      'AI generative web app that converts <b style="color: #FAA628;">Images to code</b>, offering a freemium subscription that provides 8 free credits per month to every user. The code generation is made by ChatGPT using the OpenAI API.',
+      'AI generative web app that converts <b style="color: var(--brand-light);">Images to code</b>, offering a freemium subscription that provides 8 free credits per month to every user. The code generation is made by ChatGPT using the OpenAI API.',
     image: berlinLogo,
     url: "https://berlin-ai.vercel.app/",
   },
   {
     name: "Colors Kit",
     description:
-      '<b style="color: #FAA628;">Npm package</b> for color manipulation in formats like CMYK, RGB, etc. With it, you can convert a color between formats, simulate color blindness, generate all sorts of palettes, image color extraction, and more.',
+      '<b style="color: var(--brand-light);">Npm package</b> for color manipulation in formats like CMYK, RGB, etc. With it, you can convert a color between formats, simulate color blindness, generate all sorts of palettes, image color extraction, and more.',
     image: colorsKitLogo,
     url: "/colors-kit-docs",
   },
   {
     name: "Oauth Providers",
     description:
-      'A light, simple and easy to use third party <b style="color: #FAA628;">Hono</b> middleware for <b style="color: #FAA628;">OAuth 2.0</b> authentication with providers like Facebook, Github, Google, X, etc. Part of the <b style="color: #FAA628;">official</b> Hono middlewares.',
+      'A light, simple and easy to use third party <b style="color: var(--brand-light);">Hono</b> middleware for <b style="color: var(--brand-light);">OAuth 2.0</b> authentication with providers like Facebook, Github, Google, X, etc. Part of the <b style="color: var(--brand-light);">official</b> Hono middlewares.',
     image: honoLogo,
     url: "https://github.com/honojs/middleware/tree/main/packages/oauth-providers",
   },
   {
     name: "Paleta",
     description:
-      'A <b style="color: #FAA628;">Web App</b> to craft stunning color palettes, simulate color blindness for accessibility, create eye-catching gradients and animations, and save your favorites for easy access. Plus, add a personal touch with font icon creation.',
+      'A <b style="color: var(--brand-light);">Web App</b> to craft stunning color palettes, simulate color blindness for accessibility, create eye-catching gradients and animations, and save your favorites for easy access. Plus, add a personal touch with font icon creation.',
     image: paletaLogo,
     url: "https://paleta-v3.vercel.app/",
   },
+];
+
+export type Experiment = {
+  name: string;
+  area: string;
+  metric: string;
+  control: number;
+  variant: number;
+  unit: "%" | "$";
+  lift: string;
+};
+
+export const experiments: Experiment[] = [
+  { name: "Subscription widget", area: "Checkout", metric: "Subscription take rate", control: 1.85, variant: 5.3, unit: "%", lift: "2.9x" },
+  { name: "Product section redesign", area: "Product page", metric: "Average order value", control: 76.69, variant: 92.41, unit: "$", lift: "+20.5%" },
+  { name: "Lab results widget", area: "Product page", metric: "Conversion rate", control: 3.69, variant: 4.26, unit: "%", lift: "+15.3%" },
+  { name: "Subscription upgrade", area: "Side cart", metric: "Subscription revenue per visitor", control: 0.26, variant: 0.37, unit: "$", lift: "+40.5%" },
+];
+
+export const toolkit = [
+  "A/B Testing",
+  "CRO",
+  "Intelligems",
+  "GA4",
+  "Server-side tracking",
+  "heatmap.com",
+  "Cohort analysis",
+  "Liquid",
 ];
