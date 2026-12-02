@@ -1,6 +1,5 @@
 ---
-import HeaderLink from './HeaderLink.astro';
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, CONTACT_URL } from '../consts';
 ---
 
 <header>
@@ -8,9 +7,11 @@ import { SITE_TITLE } from '../consts';
 		<h2 class='logo'><span class="icon-logo"/><a href='/'>{SITE_TITLE}</a></h2>
 
 		<ul>
-			<HeaderLink href='/'>Portfolio</HeaderLink>
-			<HeaderLink href='/blog'>Blog</HeaderLink>
-			<HeaderLink href='/linux'>Linux Stuff</HeaderLink>
+			<li class='nav-section'><a href='/#results'>Results</a></li>
+			<li class='nav-section'><a href='/#process'>Process</a></li>
+			<li class='nav-section'><a href='/#faq'>FAQ</a></li>
+			<li><a href='/blog' aria-current={Astro.url.pathname.startsWith('/blog') ? 'page' : undefined}>Blog</a></li>
+			<li><a class='nav-cta' target='_blank' href={CONTACT_URL}>Work with me</a></li>
 		</ul>
 	</nav>
 </header>
@@ -21,7 +22,7 @@ import { SITE_TITLE } from '../consts';
 		height: 3.4em;
 		margin: 0;
 		padding: 0em 1em;
-		border-bottom: 1px solid var(--secondary-variation);
+		border-bottom: 1px solid var(--line);
 		display: flex;
 		background-image: url('../icons/noisy.webp');
 		backdrop-filter: blur(10px);
@@ -66,17 +67,55 @@ import { SITE_TITLE } from '../consts';
 	}
 	.header__nav ul a {
 		position: relative;
+		display: inline-block;
 		padding: 0.4em 1em;
 		color: var(--secondary);
 		text-align: center;
 		text-decoration: none;
 	}
+	.header__nav ul a:not(.nav-cta)::after {
+		content: '';
+		position: absolute;
+		left: 1em;
+		right: 1em;
+		bottom: 0.15em;
+		height: 2px;
+		border-radius: 2px;
+		background: var(--brand-light);
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform 0.25s ease;
+	}
 	.header__nav ul a:hover,
 	.header__nav ul [aria-current='page'] {
 		color: var(--brand-light);
-		/* font-weight: 500; */
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
+	}
+	.header__nav ul a:not(.nav-cta):hover::after,
+	.header__nav ul a[aria-current='page']:not(.nav-cta)::after {
+		transform: scaleX(1);
+	}
+	.header__nav ul a.nav-cta {
+		margin-left: 0.6em;
+		padding: 0.35em 1.1em;
+		border-radius: 0.6em;
+		background: var(--brand);
+		color: #06120e;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.header__nav ul a.nav-cta:hover {
+		color: #06120e;
+		background: var(--brand-light);
+		transform: translateY(-1px);
+		box-shadow: 0 6px 20px -8px rgba(95, 180, 156, 0.6);
+	}
+	@media (max-width: 719px) {
+		.nav-section {
+			display: none;
+		}
+		.header__nav ul {
+			font-size: 1rem;
+		}
 	}
 	@media (min-width: 720px) {
 		header {

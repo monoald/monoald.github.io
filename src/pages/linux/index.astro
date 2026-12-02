@@ -41,8 +41,11 @@ const scripts = (await getCollection('scripts')).sort(
 				font-size: 1.1rem;
 				cursor: pointer;
 			}
+			.script {
+				transition: transform 0.25s ease, border-color 0.25s ease;
+			}
 			.script:hover {
-				transform: scale(1.05);
+				transform: scale(1.03);
 			}
 			.script h3 {
 				display: flex;
