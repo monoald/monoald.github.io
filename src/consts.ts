@@ -29,7 +29,7 @@ export const proof = [
   { value: "+20.5%", label: "average order value" },
   { value: "+15.3%", label: "conversion rate" },
   { value: "$827K+", label: "promo revenue supported" },
-  { value: "30+", label: "A/B tests shipped" },
+  { value: "40+", label: "A/B tests shipped" },
 ];
 
 export const process = [
